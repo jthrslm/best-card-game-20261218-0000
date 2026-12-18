@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Tide — a card duel</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="table">
+  <header id="foe-bar" class="bar">
+    <div class="who"><span class="avatar foe-avatar">♞</span>
+      <div><div class="name">The Warden</div><div class="sub" id="foe-sub">opponent · deck <span id="foe-deck">35</span></div></div>
+    </div>
+    <div id="tell" title="The suit the Warden plans to lead with">tell <span id="tell-glyph">?</span></div>
+    <div class="meters">
+      <div class="life"><span class="heart">♥</span><span id="foe-life">20</span></div>
+      <div class="energy" id="foe-energy"></div>
+    </div>
+  </header>
+
+  <div id="foe-hand" class="hand foe-hand"></div>
+
+  <section id="arena">
+    <div class="slot-wrap"><div class="slot-label">WARDEN PLAYS</div><div id="foe-slot" class="slot"></div></div>
+    <div id="versus">
+      <div id="round-label">ROUND 1</div>
+      <div id="vs-badge">VS</div>
+      <div id="clash-result"></div>
+      <div id="score-line">clashes won <b id="score-you">0</b> — <b id="score-foe">0</b></div>
+    </div>
+    <div class="slot-wrap"><div class="slot-label">YOU PLAY</div><div id="you-slot" class="slot"></div></div>
+  </section>
+
+  <div id="log" aria-live="polite">Read the Warden's tell, then pick a card that counters it.</div>
+
+  <div id="you-hand" class="hand you-hand"></div>
+
+  <footer id="you-bar" class="bar">
+    <div class="who"><span class="avatar you-avatar">♜</span>
+      <div><div class="name">You</div><div class="sub">deck <span id="you-deck">35</span> · keys 1–6 pick · Enter clash · R restart</div></div>
+    </div>
+    <div id="cycle">▲ Ember &gt; ❧ Thorn &gt; ≈ Tide &gt; ▲ &nbsp;·&nbsp; ◆ Star wild +1 &nbsp;·&nbsp; counter +3</div>
+    <div class="meters">
+      <div class="life"><span class="heart">♥</span><span id="you-life">20</span></div>
+      <div class="energy" id="you-energy"></div>
+    </div>
+  </footer>
+
+  <div id="overlay">
+    <div id="overlay-card">
+      <div id="ov-glyphs">▲ ❧ ≈ ◆</div>
+      <h1 id="ov-title">Ember &amp; Tide</h1>
+      <p id="ov-text">A card duel against the Warden. Each clash you both commit one
+      card: Ember counters Thorn, Thorn counters Tide, Tide counters Ember (+3),
+      and Star is wild (+1). The Warden's <b>tell</b> shows the suit it plans to
+      lead with — counter it, or save your giant for later. Clash damage is the
+      power difference; abilities mend, ward, burn and draw. First to 0 life falls.</p>
+      <button id="ov-button">Deal the cards</button>
+      <div id="ov-hint">mouse or keys 1–6 · Enter to clash · R to restart</div>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

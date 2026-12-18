@@ -1,0 +1,94 @@
+/* Ember & Tide — felt table, readable cards, suit colour + shape coding. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background: radial-gradient(120% 90% at 50% 0%, #2b4a3f 0%, #17352c 55%, #0c211b 100%);
+  color: #f3ead2; min-height: 100vh; overflow: hidden;
+}
+#table { max-width: 1280px; margin: 0 auto; padding: 10px 22px; height: 100vh;
+  display: flex; flex-direction: column; position: relative; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.who { display: flex; align-items: center; gap: 10px; }
+.avatar { font-size: 34px; width: 52px; height: 52px; display: grid; place-items: center;
+  border-radius: 50%; border: 2px solid #c9a44c; background: #10241e; }
+.foe-avatar { color: #ff9d7a; } .you-avatar { color: #8fd0ff; }
+.name { font-size: 21px; font-weight: bold; letter-spacing: .04em; }
+.sub { font-size: 13px; color: #b9c9b4; font-family: Verdana, sans-serif; }
+.meters { display: flex; align-items: center; gap: 18px; }
+.life { font-size: 34px; font-weight: bold; } .heart { color: #ff5a6e; margin-right: 6px; }
+.energy { display: flex; gap: 4px; }
+.pip { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #ffd23c; }
+.pip.on { background: #ffd23c; box-shadow: 0 0 8px #ffd23c88; }
+#tell { font-family: Verdana, sans-serif; font-size: 15px; letter-spacing: .12em;
+  text-transform: uppercase; border: 2px dashed #c9a44c; border-radius: 999px;
+  padding: 7px 18px; background: #00000055; }
+#tell-glyph { font-size: 24px; vertical-align: -3px; }
+#cycle { font-family: Verdana, sans-serif; font-size: 14px; color: #d8cfae; text-align: center; }
+
+.hand { display: flex; justify-content: center; gap: 12px; min-height: 118px; align-items: flex-end; }
+.foe-hand { align-items: flex-start; min-height: 92px; margin-top: 4px; }
+.you-hand { min-height: 168px; }
+
+.card { width: 118px; height: 164px; border-radius: 12px; position: relative;
+  background: linear-gradient(160deg, #fdf6df, #e9dcba); color: #2a2118;
+  border: 3px solid var(--suit); box-shadow: 0 8px 18px #0009;
+  padding: 8px 9px; display: flex; flex-direction: column; user-select: none;
+  transition: transform .16s ease, box-shadow .16s ease; }
+.card .cost { position: absolute; top: -11px; left: -11px; width: 30px; height: 30px;
+  border-radius: 50%; background: #274b8f; color: #fff; font: bold 17px Verdana;
+  display: grid; place-items: center; border: 2px solid #dbe7ff; z-index: 2; }
+.card .power { position: absolute; bottom: -12px; right: -11px; width: 36px; height: 36px;
+  border-radius: 50%; background: var(--suit); color: #1c1408; font: bold 20px Verdana;
+  display: grid; place-items: center; border: 2px solid #fff8; z-index: 2; }
+.card .suit-glyph { font-size: 44px; text-align: center; color: var(--suit); line-height: 1.05;
+  text-shadow: 0 2px 0 #0002; }
+.card .card-name { font-size: 15.5px; font-weight: bold; text-align: center; line-height: 1.12; }
+.card .card-suit { font: 11px Verdana; letter-spacing: .18em; text-transform: uppercase;
+  text-align: center; color: #6b5a3e; margin: 2px 0 5px; }
+.card .card-text { font: 11.5px Verdana; text-align: center; color: #4a3d2a; line-height: 1.3; }
+.card.back { width: 72px; height: 100px; background:
+  repeating-linear-gradient(45deg, #5b2d8e 0 8px, #47226f 8px 16px);
+  border-color: #c9a44c; display: grid; place-items: center; }
+.card.back span { font-size: 30px; color: #ffd23c; }
+.you-hand .card { cursor: pointer; }
+.you-hand .card:hover { transform: translateY(-14px) rotate(-1deg); }
+.you-hand .card.selected { transform: translateY(-22px); box-shadow: 0 0 0 4px #ffd23c, 0 16px 26px #000a; }
+.you-hand .card.unaffordable { filter: grayscale(.75) brightness(.72); cursor: not-allowed; }
+.you-hand .card .key { position: absolute; top: 5px; right: 8px; font: bold 12px Verdana; color: #8a7550; }
+
+#arena { flex: 1; display: flex; align-items: center; justify-content: center; gap: 54px; }
+.slot-wrap { text-align: center; }
+.slot-label { font: bold 13px Verdana; letter-spacing: .22em; color: #cfe0c8; margin-bottom: 8px; }
+.slot { width: 150px; height: 208px; border: 3px dashed #ffffff44; border-radius: 16px;
+  display: grid; place-items: center; background: #00000033; }
+.slot .card { width: 138px; height: 192px; animation: slam .38s cubic-bezier(.2,1.6,.4,1); }
+.slot .card .suit-glyph { font-size: 56px; }
+.slot .card .card-name { font-size: 18px; }
+.slot .empty-note { color: #ffffff88; font: 14px Verdana; padding: 0 14px; text-align: center; }
+@keyframes slam { from { transform: translateY(-46px) rotate(-5deg) scale(1.14); opacity: 0; } }
+#versus { text-align: center; width: 230px; }
+#round-label { font: bold 15px Verdana; letter-spacing: .3em; color: #ffd23c; }
+#vs-badge { font-size: 54px; font-weight: bold; font-style: italic; color: #f3ead2;
+  text-shadow: 0 4px 0 #7a2d1d, 0 8px 18px #000; margin: 4px 0; }
+#clash-result { min-height: 52px; font-size: 19px; line-height: 1.3; color: #ffe9a8; }
+#score-line { font: 14px Verdana; color: #b9c9b4; margin-top: 6px; }
+#log { text-align: center; font-size: 18.5px; min-height: 28px; color: #fdf3d0;
+  text-shadow: 0 2px 6px #000; margin: 2px 0 26px; position: relative; z-index: 3; }
+.shake { animation: shake .4s; }
+@keyframes shake { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+.flash-red { color: #ff7a8a !important; } .flash-green { color: #8ff0a4 !important; }
+
+#overlay { position: absolute; inset: 0; display: grid; place-items: center;
+  background: #081711cc; z-index: 10; }
+#overlay.hidden { display: none; }
+#overlay-card { max-width: 680px; text-align: center; padding: 40px 48px;
+  background: linear-gradient(165deg, #fdf6df, #e6d5ac); color: #2a2118;
+  border-radius: 20px; border: 4px solid #c9a44c; box-shadow: 0 24px 60px #000c; }
+#ov-glyphs { font-size: 34px; letter-spacing: .35em; color: #8a5a1d; }
+#ov-title { font-size: 58px; margin: 6px 0 12px; }
+#ov-text { font-size: 18px; line-height: 1.5; }
+#ov-button { margin-top: 22px; font: bold 20px Georgia, serif; padding: 13px 38px;
+  border-radius: 999px; border: 3px solid #7a2d1d; background: #c94f2e; color: #fff;
+  cursor: pointer; box-shadow: 0 6px 0 #7a2d1d; }
+#ov-button:hover { transform: translateY(-2px); }
+#ov-hint { margin-top: 14px; font: 13px Verdana; color: #6b5a3e; }
